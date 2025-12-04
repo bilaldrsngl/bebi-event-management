@@ -68,5 +68,6 @@ Bu proje eğitim amaçlı geliştirilmiştir.
 
 ## 👤 Geliştirici
 
-[Adınız]
+[BİLAL DURSUNOĞLU]
+
 
