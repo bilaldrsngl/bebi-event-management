@@ -1,0 +1,29 @@
+<?php
+// Veritabanı bağlantı ayarları
+// Bu dosyayı db.php olarak kopyalayın ve kendi bilgilerinizi girin
+
+define('DB_SERVER', 'localhost');
+define('DB_USERNAME', 'KULLANICI_ADINIZ');
+define('DB_PASSWORD', 'SIFRENIZ');
+define('DB_NAME', 'bebi_db');
+
+// Veritabanı bağlantısı
+$conn = mysqli_connect(DB_SERVER, DB_USERNAME, DB_PASSWORD);
+
+// Bağlantı kontrolü
+if (!$conn) {
+    die("Bağlantı hatası: " . mysqli_connect_error());
+}
+
+// Veritabanı oluşturma
+$sql = "CREATE DATABASE IF NOT EXISTS " . DB_NAME;
+if (mysqli_query($conn, $sql)) {
+    mysqli_select_db($conn, DB_NAME);
+} else {
+    die("Veritabanı oluşturma hatası: " . mysqli_error($conn));
+}
+
+// Karakter seti ayarı
+mysqli_set_charset($conn, "utf8mb4");
+?>
+
